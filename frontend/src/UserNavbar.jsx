@@ -12,8 +12,6 @@ export default function UserNavbar({ logoutParam }) {
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="me-auto">
-                            <Nav.Link href="/products">Termékek</Nav.Link>
-                            <Nav.Link href="/cart">Kosár</Nav.Link>
                             <Nav.Link href="/updateUser">Adatok frissítése</Nav.Link>
                             <Button variant="secondary" onClick={logoutParam}>
                                 Kijelentkezés

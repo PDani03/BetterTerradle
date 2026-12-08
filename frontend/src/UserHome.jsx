@@ -1,7 +1,9 @@
 export default function UserHome({ userParam }) {
     return (
         <>
-            <h1>Szia, {userParam.name}</h1>
+            <h1>Profil</h1>
+            <p>adatok:</p>
+            <p>név: {userParam.name}, email cím: {userParam.email}, jogosultság: {userParam.role == 1 ? "admin" : "vendég"}</p>
         </>
     )
 }

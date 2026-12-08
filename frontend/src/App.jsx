@@ -10,11 +10,8 @@ import Register from './Register'
 import AdminNavbar from './AdminNavbar'
 import UserNavbar from './UserNavbar'
 import GuestNavbar from './GuestNavbar'
-import ProductUpload from './ProductUpload'
-import Products from './Products'
 import UpdateUser from './UpdateUser'
 import ModifyUsers from './ModifyUsers'
-import Cart from './Cart'
 
 
 function App() {
@@ -39,14 +36,11 @@ function App() {
             ? user.role === 1
             ? <>{/* admin */}
               <Route path='/' element={<AdminHome userParam={user} />} />
-              <Route path='/products' element={<Products userParam={user} />} />
-              <Route path='/productUpload' element={<ProductUpload />} />
               <Route path='/modifyUsers' element={<ModifyUsers />} />
             </>
             : <>{/* user */}
-              <Route path='/' element={<UserHome userParam={user} />} />
-              <Route path='/products' element={<Products userParam={user} />} />
-              <Route path='/cart' element={<Cart userParam={user} />} />
+              <Route path='/' element={<Home />} />
+              <Route path='/profile' element={<UserHome userParam={user} />} />
               <Route path='/updateUser' element={<UpdateUser />} />
             </>
             : <>{/* guest */}
