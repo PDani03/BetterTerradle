@@ -7,12 +7,14 @@ export default function GuestNavbar() {
         <>
             <Navbar expand="lg" className="bg-body-tertiary">
                 <Container>
-                    <Navbar.Brand href="/">Főoldal</Navbar.Brand>
+                    <Navbar.Brand href="/">Daily</Navbar.Brand>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="me-auto">
-                            <Nav.Link href="/login">Bejelentkezés</Nav.Link>
-                            <Nav.Link href="/register">Regisztráció</Nav.Link>
+                            <Nav.Link href="/login">Login</Nav.Link>
+                            <Nav.Link href="/register">Register</Nav.Link>
+                            <Nav.Link href="/random">Random</Nav.Link>
+                            <Nav.Link href="/leaderboard">Leaderboard</Nav.Link>
                         </Nav>
                     </Navbar.Collapse>
                 </Container>

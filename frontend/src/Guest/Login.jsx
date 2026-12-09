@@ -27,27 +27,27 @@ export default function Login({setUserLogin}) {
                 setPassword("")
             } else { alert(data.message) }
         } catch (error) {
-            alert("szerverhiba")
+            alert("Server error")
         }
     }
 
     return (
         <>
-            <h2>Bejelentkezés</h2>
+            <h2>Login</h2>
             <Form onSubmit={login}>
 
                 <Form.Group className="mb-3">
-                    <Form.Label>Email cím</Form.Label>
+                    <Form.Label>Email</Form.Label>
                     <Form.Control type="email" placeholder="gypsy@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </Form.Group>
 
-                <Form.Group className="mb-3" controlId="formBasicPassword">
-                    <Form.Label>Jelszó</Form.Label>
-                    <Form.Control type="password" placeholder="Jelszó" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <Form.Group className="mb-3">
+                    <Form.Label>Password</Form.Label>
+                    <Form.Control type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
                 </Form.Group>
 
                 <Button variant="primary" type="submit">
-                    Bejelentkezés
+                    Login
                 </Button>
             </Form>
         </>

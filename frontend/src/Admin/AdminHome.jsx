@@ -1,7 +1,7 @@
 export default function AdminHome({ userParam }){
     return(
         <>
-            <h1>Szia admin, {userParam.name}</h1>
+            <h1>Yo admin, {userParam.name}</h1>
         </>
     )
 }
