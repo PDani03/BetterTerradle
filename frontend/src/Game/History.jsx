@@ -1,7 +1,7 @@
 export default function History({userParam}) {
     return (
         <>
-            <h1>Terradle history</h1>
+            <h1>Your guessing history</h1>
         </>
     )
 }

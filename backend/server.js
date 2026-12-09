@@ -54,9 +54,10 @@ app.post("/api/login", async (req, res) => {
     }
 })
 
-app.put("/api/updateUser/:id", authMiddleware, async (req, res) => {
+app.put("/api/updateUser", authMiddleware, async (req, res) => {
     try {
         const { name, email } = req.body
+        const id = req.user.id
 
         if (
             !name?.trim() ||
@@ -67,15 +68,16 @@ app.put("/api/updateUser/:id", authMiddleware, async (req, res) => {
 
         const [result] = await db.query(
             "UPDATE users SET name=?, email=? WHERE id = ?",
-            [name, email, req.params.id],
+            [name, email, id],
         )
         if (result.affectedRows === 0) {
             return res.status(404).json({ message: "No such user exists" })
         }
-
-        const [users] = await db.query("SELECT * FROM users WHERE email=?", [email])
-        const user = users[0]
         
+
+        const [users] = await db.query("SELECT * FROM users WHERE id=?", [id])
+        const user = users[0]
+
         res.json({
             message: "User data updated!",
             user: {
@@ -87,6 +89,9 @@ app.put("/api/updateUser/:id", authMiddleware, async (req, res) => {
         })
 
     } catch (error) {
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({ message: "New email address already in use." })
+        }
         console.log(error);
         res.status(500).json({ message: "Server error" })
     }

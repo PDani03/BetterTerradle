@@ -8,7 +8,7 @@ export default function UpdateUser({ userParam, setUserParam }) {
     async function updateUser(e) {
         e.preventDefault()
         try {
-            const response = await fetch(`http://localhost:3000/api/updateUser/${userParam.id}`, {
+            const response = await fetch(`http://localhost:3000/api/updateUser}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}` },
                 body: JSON.stringify({ name, email })
